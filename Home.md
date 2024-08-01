@@ -41,7 +41,17 @@ Al momento de pedir el primer contrincante, leo solamente la primera línea de _
 Antes de pedir o escribir algo en los archivos _.json_ ya mencionados, primero compruebo si existen con el método _File.Exists(url)_.
 
 ### 4. Mecánicas del juego
+#### Juego
 El jugador es un leñador, y el contrincante también. El jugador gana el juego si gana tantas partidas como la cantidad ingresadas al principio del mismo. Lo pierde si no consigue lo anterior.
+
+El juego se basa en la velocidad de escritura del jugador. La fuerza del golpe que da el leñador es directamente proporcional a la velocidad de escritura del mismo:
+
+_FuerzaDeGolpe = Coef * VelocidadDeEscritura + Fuerza_
+
+donde **Coef** depende del a suerte, y se lo explica más detalladamente [acá](https://github.com/TallerDeLenguajes1/tl1-proyectofinal2024-Jasimus/wiki/Home/_edit#relaci%C3%B3n-probabilidad--suerte).
+
+#### Partida
+El jugador gana una partida si suma tanto daño de golpe como vida tenga el lado suyo del árbol. Pierde la partida si el contrincante hace lo mismo antes que el jugador.
 
 ## Velocidad del contrincante
 
