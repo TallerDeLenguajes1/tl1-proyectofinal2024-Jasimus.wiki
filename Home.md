@@ -90,6 +90,30 @@ Ahora, para obtener un valor aleatorio entre α y β, puedo obtener un valor ale
 Esto me da como resultado un valor en el intervalo _[0, TD]_ cuando _VM = 1_, y comprendido entre _[TD/3, 5TD/3]_ cuando _VM = 0_, lo que en la partida significa que: hay un 50% de probabilidad de que el contrincante golpee si el jugador no escribió ninguna palabra, y un 100% de probabilidad de que el contrincante golpee si el jugador escribió todas las palabras en un tiempo menor o igual a TD/3.
 
 ### Coeficiente de Importancia
+Como en las primeras rondas las palabras que tiene que escribir el jugador son cortas, hay mucha más chance que su velocidad media VM sea 1. Esto causaba que el contrincante siempre pegara y sea muy difícil vencerlo en niveles bajos. La solución que encontré es hacer un cambio de variable:
 
+<div style="text-align: center;">
+<image src="https://github.com/user-attachments/assets/99634bcf-373c-49d8-959e-6c293baa4e14" width="300">
+</div>
+
+donde **CI = coeficiente de importancia**, que depende de la suerte del jugador de la siguiente forma:
+
+**CI = tanh(0.4 * suertePJ)**
+
+<div style="text-align: center;">
+<image src="https://github.com/user-attachments/assets/118f14dc-237c-41f6-a321-357667d29a70" width="800">
+</div>
+
+haciendo que la expresión para el tiempo de "escritura" del contrincante quede:
+
+<div style="text-align: center;">
+<image src="https://github.com/user-attachments/assets/9d7aaae6-b5ac-40b8-bffa-18d51241f9b6" width="500">
+</div>
+
+Esta expresión depende de la velocidad media del jugador **(VM)** y la suerte del jugador **(implícita en CI)**.
+
+**NOTA:** este coeficiente es propio para cada contrincante, y se genera al momento de la creación de un nuevo contrincante.
+
+A medida que el jugador aumenta su suerte, el coeficiente de importancia va tendiendo a 1 (la suerte no puede ser negativa).
 
 ## Relación probabilidad / suerte
