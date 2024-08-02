@@ -6,7 +6,7 @@ El jugador así como el contrincante tendrán _tres_ características que los fa
 
 **-> Fuerza**: el leñador no puede hacer menos daño del establecido por su fuerza. Es la cota inferior del daño de golpe.
 
-**-> Velocidad**: para el _jugador_: un punto de velocidad descuenta una letra a las palabras a escribir; para el _contrincante_: la velocidad con la que el contrincante pega depende de otros factores, que se aclaran [acá](https://github.com/TallerDeLenguajes1/tl1-proyectofinal2024-Jasimus/wiki#velocidad-del-contrincante).
+**-> Velocidad**: para el _jugador_: un punto de velocidad descuenta una letra a las palabras a escribir; para el _contrincante_: la velocidad con la que el contrincante pega depende de otros factores, que se aclaran [acá](https://github.com/TallerDeLenguajes1/tl1-proyectofinal2024-Jasimus/wiki/Home/_edit#velocidad-del-contrincante)
 
 **-> Suerte**: la suerte determina la probabilidad de un _golpe fuerte_ al momento del cálculo de la fuerza del golpe. Cómo influye en la probabilidad se profundiza [acá](https://github.com/TallerDeLenguajes1/tl1-proyectofinal2024-Jasimus/wiki/Home/_edit#relaci%C3%B3n-probabilidad--suerte).
 
@@ -117,3 +117,18 @@ Esta expresión depende de la velocidad media del jugador **(VM)** y la suerte d
 A medida que el jugador aumenta su suerte, el coeficiente de importancia va tendiendo a 1 (la suerte no puede ser negativa).
 
 ## Relación probabilidad / suerte
+La fuerza del golpe que da el jugador depende de la _velocidad de escritura_ del mismo, la cual está siendo multiplicada por un coeficiente al que llamé **Coef**. Este coeficiente es un valor aleatorio entre 0 y _cantGolpes/2_, donde cantGolpes es la vida del lado del árbol que le corresponde.
+
+El número aleatorio del que depende **Coef** es uno que obtengo con _rand.NextDouble()_ (rand instancia de Random), pero la distribución de probabilidad de dicho número es uniforme, por lo que hay igual probabilidad de que valga 0 como 1.
+
+Haciendo uso del **teorema de la transformación integral**, transformo la distribución uniforme de _rand.NextDouble()_ a una distribución aproximadamente normal, con _media_ directamente proporcional a la **Suerte** del jugador, y _desviación estándar_ inversamente proporcional a la misma.
+
+El valor máximo que puede llegar a tomar la media es _cantGolpes/2_, con una desviación estándar tal que el pico de la campana de Gauss alcance 0.9.
+
+Al mapeo lo hago de la siguiente forma:
+
+<div style="text-align: center;">
+<image src="https://github.com/user-attachments/assets/efe0101b-7125-49d0-98c2-9930efc7b7f7" width="1000">
+</div>
+
+La función con la que mapeo el número generado aleatoriamente es la función _sigmoide inversa_, ya que la función sigmoide es bastante parecida a la función de distribución acumulada de la distribución **Normal**. En la imagen anterior _media = 1_ y _max = 1_, donde _max_ es la cota superior del valor que puedo obtener aleatoriamente con _rand.NextDouble()_.
