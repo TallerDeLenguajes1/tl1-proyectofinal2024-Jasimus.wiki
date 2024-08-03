@@ -119,7 +119,9 @@ La fuerza del golpe que da el jugador depende de la _velocidad de escritura_ del
 
 El número aleatorio del que depende **Coef** es uno que obtengo con _rand.NextDouble()_ (rand instancia de Random), pero la distribución de probabilidad de dicho número es uniforme, por lo que hay igual probabilidad de que valga 0 como 1.
 
-Haciendo uso del **teorema de la transformación integral**, transformo la distribución uniforme de _rand.NextDouble()_ a una distribución aproximadamente normal, con _media_ directamente proporcional a la **Suerte** del jugador, y _desviación estándar_ inversamente proporcional a la misma.
+Haciendo uso del **teorema de la transformación integral**, transformo la distribución uniforme de _rand.NextDouble()_ a una distribución aproximadamente normal, con _media_ directamente proporcional a la **Suerte** del jugador, y _desviación estándar_ inversamente proporcional a la misma:
+
+$$media=cantGolpes/4+cantGolpes*(suertePJ/cantRondas)/4$$
 
 El valor máximo que puede llegar a tomar la media es _cantGolpes/2_, con una desviación estándar tal que el pico de la campana de Gauss alcance 0.9.
 
@@ -195,12 +197,12 @@ $$a=e^{4.4n-0.8n^2}$$
 
 ![image](https://github.com/user-attachments/assets/07e38723-41a5-4639-bc7a-48b3f052c916)
 
-$$Media=0$$
+$$media=0$$
 
 ![image](https://github.com/user-attachments/assets/d4408a28-c452-4c16-bc02-781b6e3dd2ab)
 
-$$Media=0.5$$
+$$media=0.5$$
 
 ![image](https://github.com/user-attachments/assets/1b17a129-ebda-4401-ab44-12cb89e4c174)
 
-$$Media=1$$
+$$media=1$$
