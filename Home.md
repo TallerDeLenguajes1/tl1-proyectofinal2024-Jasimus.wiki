@@ -132,3 +132,60 @@ Al mapeo lo hago de la siguiente forma:
 </div>
 
 La función con la que mapeo el número generado aleatoriamente es la función _sigmoide inversa_, ya que la función sigmoide es bastante parecida a la función de distribución acumulada de la distribución **Normal**. En la imagen anterior _media = 1_ y _max = 1_, donde _max_ es la cota superior del valor que puedo obtener aleatoriamente con _rand.NextDouble()_.
+
+La función sigmoide inversa tiene la forma:
+
+$$max/(1+b*a^x)$$
+
+donde b se relaciona con la media de la forma: 
+
+$$**media** = ln(b)/ln(a)$$
+
+tomo a $a$ como la inversa de la desviación estándar
+
+$$x=rand.NextDouble()*max$$
+
+La función _normal aproximada_ es la función derivada de la _sigmoide_, y tiene la forma:
+
+$$(b*ln(a)*a^-x)/(1+b*a^-x)^2$$
+
+si evalúo la función anterior en $x = media$, queda la siguiente expresión:
+
+$$ln(a)/4$$
+
+es decir, el _pico_ de la campana de Gauss va a tomar el valor $ln(a)/4$.
+
+Digo que $a = a(n)$, donde $n=media/max$.
+
+Impongo que:
+
+$$ln(a)/4=0.9\ cuando\ n=1$$
+
+$$ln(a)/4=0.5\ cuando\ n=0.5$$
+
+$$ln(a)/4=0\ cuando\ n=0$$
+
+Entonces:
+
+$$a(1)=e^3.6$$
+
+$$a(0.5)=e^2$$
+
+$$a(0)=1$$
+
+Quiero aproximar a $a$ con una función exponencial del tipo $e^{f(n)}$, entonces:
+
+$$f(1)=3.6$$
+
+$$f(0.5)=2$$
+
+$$f(0)=0$$
+
+Usando interpolación de Newton para interpolar los puntos (1, 3.6), (0.5, 2) y (0, 0), obtengo un polinomio interpolante:
+
+$$p(n)=4.4n-0.8n^2$$
+
+quedando
+
+$$a=e^{4.4n-0.8n^2}$$
+
