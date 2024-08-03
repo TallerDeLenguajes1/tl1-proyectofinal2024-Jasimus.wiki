@@ -123,7 +123,7 @@ Haciendo uso del **teorema de la transformación integral**, transformo la distr
 
 $$media=cantGolpes/4+cantGolpes*(suertePJ/cantRondas)/4$$
 
-La desviación estándar la explico \aaca\
+La desviación estándar la explico [acá](https://github.com/TallerDeLenguajes1/tl1-proyectofinal2024-Jasimus/wiki#coeficiente-a-y-desviaci%C3%B3n-est%C3%A1ndar-s).
 
 El valor máximo que puede llegar a tomar la media es _cantGolpes/2_, con una desviación estándar tal que el pico de la campana de Gauss alcance 0.9.
 
