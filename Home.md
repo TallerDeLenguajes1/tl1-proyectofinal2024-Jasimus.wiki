@@ -96,7 +96,7 @@ Como en las primeras rondas las palabras que tiene que escribir el jugador son c
 
 donde **CI = coeficiente de importancia**, que depende de la suerte del jugador de la siguiente forma:
 
-**CI = tanh(0.4 * suertePJ)**
+$$CI = tanh(0.4*suertePJ)$$
 
 <div style="text-align: center;">
 <image src="https://github.com/user-attachments/assets/118f14dc-237c-41f6-a321-357667d29a70" width="800">
