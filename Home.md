@@ -145,7 +145,7 @@ donde b se relaciona con la media de la forma:
 
 $$**media** = ln(b)/ln(a)$$
 
-tomo a $S$ como la inversa del valor $a$
+tomo a **S** como la inversa del valor $a$
 
 $$S=1/a$$
 
