@@ -224,3 +224,5 @@ Al final, **Coef** es el valor que me devuelve una función llamada _Sigmoide_in
 y se calcula:
 
 $$Coef=(ln(b)-ln(MaxRand/número-1))/ln(S)$$
+
+Esta es la función con la que mapeo los valores, y mostré su gráfica 
