@@ -67,15 +67,13 @@ Para saber cómo acotar tales funciones se tiene que saber:
 2. impongo α ∈ [0, TD/3]
 3. impongo β ∈ [TD, 5TD/3]
 
-<div style="text-align: center;">
+<div align:"center">
 <image src="https://github.com/user-attachments/assets/59a90077-ea89-4ad3-8acb-d5df26df5f86" width="500">
 </div>
 
 Puedo encontrar expresiones para α y β:
 
-<div style="text-align: center;">
 <img src="https://github.com/user-attachments/assets/707275d8-49e1-487c-85ca-7868ce5cc19b" width="400">
-</div>
 
 Ahora, para obtener un valor aleatorio entre α y β, puedo obtener un valor aleatorio entre 0 y 1 con el método _NextDouble()_ de la clase **Random**, y posteriormente mapearlos al intervalo _[α, β]_, y así obtengo la expresión para el _tiempoOtro_ (tiempo de escritura del otro):
 
@@ -192,4 +190,10 @@ $$p(n)=4.4n-0.8n^2$$
 quedando
 
 $$a=e^{4.4n-0.8n^2}$$
+
+![image](https://github.com/user-attachments/assets/07e38723-41a5-4639-bc7a-48b3f052c916)
+
+![image](https://github.com/user-attachments/assets/d4408a28-c452-4c16-bc02-781b6e3dd2ab)
+
+![image](https://github.com/user-attachments/assets/1b17a129-ebda-4401-ab44-12cb89e4c174)
 
