@@ -210,3 +210,13 @@ $$media=0.5$$
 ![image](https://github.com/user-attachments/assets/1b17a129-ebda-4401-ab44-12cb89e4c174)
 
 $$media=1$$
+
+Al final, **Coef** es el valor que me devuelve una función llamada _Sigmoide_inversa_ y que recibe como parámetros:
+
+* _número_: que es el valor $x=rand.NextDouble()*max$
+
+* _S_: que en realidad es $a$, pero se comporta como la desviación estándar
+
+* _b_: tal que $b=e^{media*ln(a)}$
+
+* _MaxRand_: que es el valor máximo que puede tomar número.
