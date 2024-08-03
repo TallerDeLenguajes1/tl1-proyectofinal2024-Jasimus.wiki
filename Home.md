@@ -220,3 +220,7 @@ Al final, **Coef** es el valor que me devuelve una función llamada _Sigmoide_in
 * _b_: tal que $b=e^{media*ln(a)}$
 
 * _MaxRand_: que es el valor máximo que puede tomar número.
+
+y se calcula:
+
+$$Coef=(ln(b)-ln(MaxRand/número-1))/ln(S)$$
