@@ -155,7 +155,7 @@ $$ln(a)/4$$
 
 es decir, el _pico_ de la campana de Gauss va a tomar el valor $ln(a)/4$.
 
-Digo que $a = a(n)$, donde $n=media/max$.
+Digo que $a=a(n)$, donde $n=media/max$.
 
 Impongo que:
 
