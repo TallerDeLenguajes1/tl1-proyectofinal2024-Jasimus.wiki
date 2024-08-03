@@ -141,6 +141,8 @@ $$**media** = ln(b)/ln(a)$$
 
 tomo a $a$ como la inversa de la desviación estándar
 
+$$a=1/S$$
+
 $$x=rand.NextDouble()*max$$
 
 La función _normal aproximada_ es la función derivada de la _sigmoide_, y tiene la forma:
