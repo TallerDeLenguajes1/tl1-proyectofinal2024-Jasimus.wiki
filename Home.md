@@ -147,7 +147,7 @@ $$x=rand.NextDouble()*max$$
 
 La función _normal aproximada_ es la función derivada de la _sigmoide_, y tiene la forma:
 
-$$(b*ln(a)*a^-x)/(1+b*a^-x)^2$$
+$$b*ln(a)*a^{-x}/1+b*a^{-x}^2$$
 
 si evalúo la función anterior en $x = media$, queda la siguiente expresión:
 
