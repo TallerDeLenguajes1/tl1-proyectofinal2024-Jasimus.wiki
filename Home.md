@@ -193,15 +193,14 @@ quedando
 
 $$a=e^{4.4n-0.8n^2}$$
 
-$$Media=0$$
-
 ![image](https://github.com/user-attachments/assets/07e38723-41a5-4639-bc7a-48b3f052c916)
 
-$$Media=0.5$$
+$$Media=0$$
 
 ![image](https://github.com/user-attachments/assets/d4408a28-c452-4c16-bc02-781b6e3dd2ab)
 
-$$Media=1$$
+$$Media=0.5$$
 
 ![image](https://github.com/user-attachments/assets/1b17a129-ebda-4401-ab44-12cb89e4c174)
 
+$$Media=1$$
