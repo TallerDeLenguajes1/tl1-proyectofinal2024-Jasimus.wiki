@@ -131,7 +131,7 @@ Al mapeo lo hago de la siguiente forma:
 
 La función con la que mapeo el número generado aleatoriamente es la función _sigmoide inversa_, ya que la función sigmoide es bastante parecida a la función de distribución acumulada de la distribución **Normal**. En la imagen anterior _media = 1_ y _max = 1_, donde _max_ es la cota superior del valor que puedo obtener aleatoriamente con _rand.NextDouble()_.
 
-La función sigmoide inversa tiene la forma:
+La función sigmoide tiene la forma:
 
 $$max/(1+b*a^x)$$
 
