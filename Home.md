@@ -67,46 +67,48 @@ Para saber cómo acotar tales funciones se tiene que saber:
 2. impongo α ∈ [0, TD/3]
 3. impongo β ∈ [TD, 5TD/3]
 
-<div align:"center">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/59a90077-ea89-4ad3-8acb-d5df26df5f86" width="500">
-</div>
+</p>
 
 Puedo encontrar expresiones para α y β:
 
+<p align="center">
 <img src="https://github.com/user-attachments/assets/707275d8-49e1-487c-85ca-7868ce5cc19b" width="400">
+</p>
 
 Ahora, para obtener un valor aleatorio entre α y β, puedo obtener un valor aleatorio entre 0 y 1 con el método _NextDouble()_ de la clase **Random**, y posteriormente mapearlos al intervalo _[α, β]_, y así obtengo la expresión para el _tiempoOtro_ (tiempo de escritura del otro):
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/2106301f-681f-49da-aa68-843a52a168f7" width="400">
-</div>
+</p>
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/08513cf7-9b4c-460e-b486-c219fd1c63f6" width="400">
-</div>
+</p>
 
 Esto me da como resultado un valor en el intervalo _[0, TD]_ cuando _VM = 1_, y comprendido entre _[TD/3, 5TD/3]_ cuando _VM = 0_, lo que en la partida significa que: hay un 50% de probabilidad de que el contrincante golpee si el jugador no escribió ninguna palabra, y un 100% de probabilidad de que el contrincante golpee si el jugador escribió todas las palabras en un tiempo menor o igual a TD/3.
 
 ### Coeficiente de Importancia
 Como en las primeras rondas las palabras que tiene que escribir el jugador son cortas, hay mucha más chance que su velocidad media VM sea 1. Esto causaba que el contrincante siempre pegara y sea muy difícil vencerlo en niveles bajos. La solución que encontré es hacer un cambio de variable:
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/99634bcf-373c-49d8-959e-6c293baa4e14" width="300">
-</div>
+</p>
 
 donde **CI = coeficiente de importancia**, que depende de la suerte del jugador de la siguiente forma:
 
 $$CI = tanh(0.4*suertePJ)$$
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/118f14dc-237c-41f6-a321-357667d29a70" width="800">
-</div>
+</p>
 
 haciendo que la expresión para el tiempo de "escritura" del contrincante quede:
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/9d7aaae6-b5ac-40b8-bffa-18d51241f9b6" width="500">
-</div>
+</p>
 
 Esta expresión depende de la velocidad media del jugador **(VM)** y la suerte del jugador **(implícita en CI)**.
 
@@ -129,9 +131,9 @@ El valor máximo que puede llegar a tomar la media es _cantGolpes/2_, con una de
 
 Al mapeo lo hago de la siguiente forma:
 
-<div style="text-align: center;">
+<p align="center">
 <image src="https://github.com/user-attachments/assets/efe0101b-7125-49d0-98c2-9930efc7b7f7" width="1000">
-</div>
+</p>
 
 La función con la que mapeo el número generado aleatoriamente es la función _sigmoide inversa_, ya que la función sigmoide es bastante parecida a la función de distribución acumulada de la distribución **Normal**. En la imagen anterior _media = 1_ y _max = 1_, donde _max_ es la cota superior del valor que puedo obtener aleatoriamente con _rand.NextDouble()_.
 
